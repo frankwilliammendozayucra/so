@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Póster Final - Arch Linux (2 Páginas)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary: #1793d1;      /* Azul Oficial Arch */
+            --dark: #232323;         /* Gris oscuro */
+            --bg-page: #ffffff;
+            --code-bg: #282c34;      /* Fondo código oscuro */
+            --accent: #e74c3c;       /* Rojo para errores/desventajas */
+        }
+
+        body {
+            background-color: #525252;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px; /* Separación entre páginas */
+        }
+
+        /* --- HOJA A4 (Escalada para Pantalla) --- */
+        .page {
+            width: 1000px;
+            height: 1414px; /* Ratio A4 */
+            background-color: var(--bg-page);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            border-bottom: 5px solid #0f6c9e;
+        }
+
+        .header-text h1 {
+            font-size: 38px;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-text h3 {
+            font-size: 18px;
+            font-weight: 300;
+            margin: 8px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .logo-box {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* --- COLUMNAS --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 50px;
+            flex-grow: 1;
+            align-content: start;
+        }
+
+        /* --- ESTILOS DE SECCIÓN --- */
+        h2 {
+            color: var(--primary);
+            font-size: 24px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 6px;
+            margin-top: 0;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: '█';
+            margin-right: 12px;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .section { margin-bottom: 40px; }
+
+        p, li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+
+        /* --- ELEMENTOS GRÁFICOS --- */
+        .card {
+            background: #f8f9fa;
+            border-left: 5px solid var(--dark);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .card strong { display: block; color: var(--primary); font-size: 17px; margin-bottom: 5px; }
+        .card span { font-size: 15px; color: #555; }
+
+        /* --- TABLA --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+        th { background: var(--dark); color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        tr:nth-child(even) { background: #f2f2f2; }
+
+        /* --- TERMINAL (ERRORES) --- */
+        .terminal {
+            background: var(--code-bg);
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            color: #e6e6e6;
+            font-size: 13px;
+            border-left: 5px solid var(--accent);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .term-header { color: #aaa; margin-bottom: 8px; font-weight: bold; border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .cmd::before { content: "$ "; color: var(--primary); font-weight: bold; }
+        .err { color: #ff5f56; margin-top: 5px; display: block; }
+        
+        /* --- REFERENCIAS --- */
+        .ref-list {
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        .ref-list p { margin-bottom: 5px; }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        @media print {
+            body { background: none; padding: 0; gap: 0; }
+            .page { margin: 0; box-shadow: none; break-after: page; width: 100%; height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <div class="header">
+            <div class="header-text">
+                <h1>Implementación de Arch Linux</h1>
+                <h3>Análisis de Arquitectura, Despliegue y Gestión en Entorno Virtual</h3>
+            </div>
+            <div class="logo-box">
+                <img src="uno.jpg" style="height: 100px;">
+                <br><strong>UNAP 2025</strong>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="column">
+                <div class="section">
+                    <h2>Introducción</h2>
+                    <p>
+                        El presente proyecto detalla la implementación técnica de <strong>Arch Linux</strong> bajo una arquitectura x86_64 virtualizada. Se aborda la configuración manual de un sistema operativo modular, superando las limitaciones de hardware (4GB RAM) y resolviendo conflictos de dependencias (Multilib) para lograr un entorno dual: desarrollo de software y ejecución de aplicaciones gráficas legadas (32 bits).
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h2>Estructura General</h2>
+                    <p>A diferencia de sistemas monolíticos comerciales, la estructura implementada es modular y definida por el usuario:</p>
+                    <div style="background:#f4f4f4; padding:15px; border-radius:5px; text-align:center; font-weight:bold; color:#444; border:1px dashed #999;">
+                        HARDWARE VIRTUAL (VBox) <br>⬇<br>
+                        KERNEL LINUX (Rolling) <br>⬇<br>
+                        GESTIÓN (Pacman/Systemd) <br>⬇<br>
+                        GUI (XFCE4 + LightDM) <br>⬇<br>
+                        USERLAND (Dev + Steam)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Características</h2>
+                    <p>El sistema Arch Linux se distingue por tres pilares fundamentales implementados en este proyecto:</p>
+                    <ul>
+                        <li><strong>Modelo Rolling Release:</strong> El sistema se actualiza continuamente. No existen "versiones" (como Ubuntu 24.04), sino un flujo constante de paquetes nuevos.</li>
+                        <li><strong>Gestor Pacman:</strong> Utiliza un formato de paquetes binarios (`.pkg.tar.zst`) optimizado para velocidad y simplicidad, gestionando dependencias con precisión quirúrgica.</li>
+                        <li><strong>Arquitectura DIY (Do It Yourself):</strong> El sistema base no incluye entorno gráfico ni herramientas de red; todo debe ser instalado y configurado explícitamente por el administrador.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="section">
+                    <h2>Ventajas</h2>
+                    
+                    <div class="card" style="border-left-color: #27ae60;">
+                        <strong>Eficiencia de Recursos</strong>
+                        <span>El sistema en reposo consume apenas <strong>480 MB de RAM</strong>. Esto permite ejecutar compiladores pesados (C++) y entornos de simulación en una máquina virtual de recursos limitados.</span>
+                    </div>
+
+                    <div class="card" style="border-left-color: var(--primary);">
+                        <strong>Personalización Granular</strong>
+                        <span>Al no instalar "bloatware" (software basura preinstalado), se reduce la superficie de ataque y se eliminan procesos en segundo plano innecesarios, maximizando el rendimiento del CPU.</span>
+                    </div>
+
+                    <div class="card" style="border-left-color: #8e44ad;">
+                        <strong>Acceso a Últimas Tecnologías</strong>
+                        <span>Gracias al modelo Rolling, se dispone inmediatamente de la última versión del kernel Linux y los drivers gráficos Mesa, esencial para la compatibilidad con juegos en Steam.</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Aplicación Práctica</h2>
+                    <p>El sistema se ha configurado para dos propósitos específicos:</p>
+                    <table style="margin-bottom:20px;">
+                        <tr>
+                            <th>Ámbito</th>
+                            <th>Herramientas Implementadas</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Ingeniería</strong></td>
+                            <td><code>base-devel</code> (GCC, Make), VS Code, Git. Para desarrollo en C++ y control de versiones.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ocio</strong></td>
+                            <td><code>steam</code>, <code>lib32-mesa</code>. Plataforma de entretenimiento ejecutada sobre capas de compatibilidad de 32 bits.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="footer">Página 1 de 2 | Universidad Nacional del Altiplano - Ingeniería de Sistemas</div>
+    </div>
+
+    <div class="page">
+        <div class="header" style="padding: 20px 40px; margin-bottom: 30px;">
+            <div class="header-text">
+                <h1 style="font-size:28px;">Análisis de Resultados y Conclusiones</h1>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="column">
+                <div class="section">
+                    <h2 style="color: var(--accent); border-bottom-color: var(--accent);">Desventajas y Errores</h2>
+                    <p>La complejidad de Arch Linux conlleva riesgos de estabilidad ante errores humanos. Durante la implementación, se registraron y solucionaron dos incidentes críticos:</p>
+
+                    <div class="terminal">
+                        <div class="term-header">INCIDENTE A: BLOQUEO DE GESTOR</div>
+                        <span class="err">error: failed to init transaction (unable to lock database)</span>
+                        <div style="margin-top:8px; color:#fff;">
+                            <span class="cmd">sudo rm /var/lib/pacman/db.lck</span>
+                        </div>
+                        <div style="margin-top:5px; color:#aaa;">// Causa: Interrupción abrupta de una actualización previa (crash).</div>
+                    </div>
+
+                    <div class="terminal">
+                        <div class="term-header">INCIDENTE B: FALLO DE RED/SSL STEAM</div>
+                        <span class="err">Fatal Error: Steam needs to be online to update</span>
+                        <div style="margin-top:8px; color:#fff;">
+                            <span class="cmd">sudo pacman -S lib32-gnutls lib32-nss</span>
+                            <span class="cmd">echo "nameserver 8.8.8.8" > /etc/resolv.conf</span>
+                        </div>
+                        <div style="margin-top:5px; color:#aaa;">// Causa: Ausencia de librerías de seguridad 32-bit y fallo DNS.</div>
+                    </div>
+                    
+                    <p><strong>Desventaja principal:</strong> Requiere un nivel de conocimiento técnico medio-alto para solucionar problemas que en otros sistemas son automáticos.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Comparación con Otras</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Criterio</th>
+                                <th>Arch Linux</th>
+                                <th>Ubuntu / Windows</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Instalación</strong></td>
+                                <td>Manual (Consola)</td>
+                                <td>Gráfica (Siguiente >)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actualización</strong></td>
+                                <td>Continua (Rolling)</td>
+                                <td>Por versiones (Semestral)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Libs 32-bit</strong></td>
+                                <td>Manual (Multilib)</td>
+                                <td>Automática / Oculta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Control</strong></td>
+                                <td>Total (Usuario)</td>
+                                <td>Parcial (Sistema)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="section">
+                    <h2>Conclusiones</h2>
+                    <p>
+                        La implementación de <strong>Arch Linux</strong> en un entorno virtualizado ha demostrado ser una solución viable y eficiente para estudiantes de ingeniería. A pesar de la curva de aprendizaje inicial y la fragilidad ante errores de configuración (como los bloqueos de base de datos), el control absoluto sobre el sistema permite:
+                    </p>
+                    <ol>
+                        <li>Maximizar el rendimiento del hardware limitado de la máquina virtual.</li>
+                        <li>Comprender a profundidad la arquitectura de sistemas operativos Linux (gestión de procesos, permisos y sistemas de archivos).</li>
+                        <li>Crear un entorno de trabajo híbrido donde coexisten herramientas de desarrollo profesional y software de entretenimiento, gestionando manualmente las librerías necesarias para ello.</li>
+                    </ol>
+                </div>
+
+                <div class="section">
+                    <h2>Referencias</h2>
+                    <div class="ref-list">
+                        <p><strong>[1] Arch Wiki Contributors.</strong> (2025). <em>Pacman "unable to lock database" troubleshooting</em>. Recuperado de wiki.archlinux.org.</p>
+                        <p><strong>[2] Valve Corporation.</strong> (2025). <em>Steam for Linux: Requirements and 32-bit libraries (lib32-nss, lib32-gnutls)</em>.</p>
+                        <p><strong>[3] Logs del Sistema.</strong> (2025). <em>Salida de terminal (stdout/stderr) durante la sesión de instalación en VirtualBox</em>.</p>
+                        <p><strong>[4] Free Software Foundation.</strong> (2024). <em>The Rolling Release Model explained</em>.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top:40px; padding:20px; background:#eef; border-radius:8px; text-align:center;">
+                    <strong style="color:var(--primary); font-size:18px;">PROYECTO FINALIZADO</strong>
+                    <p style="margin:5px 0 0 0; font-size:14px;">Implementación exitosa en VirtualBox 7.0</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">Página 2 de 2 | Estudiante: [Tu Nombre] | Semestre 2025-I</div>
+    </div>
+
+</body>
+</html>
